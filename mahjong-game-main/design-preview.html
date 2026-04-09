@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>麻将消消乐 · 视觉稿 v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{background:#111;font-family:'Noto Serif SC',serif;}
+body{display:flex;gap:20px;padding:30px 24px;justify-content:center;align-items:flex-start;flex-wrap:nowrap;min-height:100vh;overflow-x:auto;}
+
+.phone-frame{width:320px;background:#1a1a1a;border-radius:44px;padding:11px;box-shadow:0 0 0 1px #333,0 30px 60px rgba(0,0,0,0.8),inset 0 0 0 1px #222;flex-shrink:0;}
+.phone-screen{width:100%;border-radius:34px;overflow:hidden;position:relative;}
+.phone-label{text-align:center;color:#555;font-size:11px;margin-top:10px;letter-spacing:2px;font-family:sans-serif;}
+
+/* ========== 经典游戏页 ========== */
+.game-classic {
+  width:100%; height:693px;
+  background: radial-gradient(ellipse at 50% -10%, rgba(30,80,30,0.95) 0%, transparent 55%), #0c2010;
+  position:relative; overflow:hidden; display:flex; flex-direction:column;
+}
+.game-classic::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.03) 3px,rgba(0,0,0,0.03) 4px),
+    repeating-linear-gradient(90deg,transparent,transparent 3px,rgba(0,0,0,0.03) 3px,rgba(0,0,0,0.03) 4px);
+  pointer-events:none; z-index:1;
+}
+.game-classic::after {
+  content:''; position:absolute; inset:10px;
+  border:1px solid rgba(200,160,60,0.18); border-radius:4px;
+  pointer-events:none; z-index:2;
+}
+
+/* ========== 萌宠游戏页 ========== */
+.game-pet {
+  width:100%; height:693px;
+  background: linear-gradient(160deg, #fce4f0 0%, #f8d7eb 30%, #f0e8ff 70%, #e8f4ff 100%);
+  position:relative; overflow:hidden; display:flex; flex-direction:column;
+}
+/* 背景气泡装饰 */
+.game-pet::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,182,193,0.3) 0%, transparent 25%),
+    radial-gradient(circle at 85% 15%, rgba(200,162,255,0.25) 0%, transparent 20%),
+    radial-gradient(circle at 10% 70%, rgba(162,210,255,0.2) 0%, transparent 20%),
+    radial-gradient(circle at 90% 75%, rgba(255,218,185,0.25) 0%, transparent 20%);
+  pointer-events:none; z-index:1;
+}
+
+/* ========== 共用顶栏 ========== */
+.status-bar {
+  height:36px; display:flex; align-items:center; justify-content:space-between;
+  padding:0 18px; position:relative; z-index:10;
+}
+.game-header {
+  display:flex; align-items:center; padding:0px 12px 4px; gap:6px;
+  position:relative; z-index:10;
+}
+.toolbar {
+  display:flex; gap:6px; padding:2px 12px 4px;
+  justify-content:center; position:relative; z-index:10;
+}
+.board-area {
+  flex:1; display:flex; align-items:center; justify-content:center;
+  position:relative; z-index:5; padding:4px;
+}
+
+/* 经典顶栏元素 */
+.btn-back-c {
+  width:36px; height:36px; border-radius:50%;
+  background:rgba(0,0,0,0.45); border:1px solid rgba(200,160,60,0.4);
+  display:flex; align-items:center; justify-content:center;
+  color:#c8a03c; font-size:15px; flex-shrink:0;
+}
+.chip-c {
+  background:rgba(0,0,0,0.5); border:1px solid rgba(200,160,60,0.28);
+  border-radius:8px; padding:2px 6px; text-align:center; min-width:46px;
+}
+.chip-c-label { font-size:8px; color:rgba(200,160,60,0.65); letter-spacing:1px; font-family:sans-serif; }
+.chip-c-val { font-size:13px; font-weight:700; color:#f0d060; line-height:1.2; }
+.tool-c {
+  flex:1; max-width:96px; background:rgba(0,0,0,0.42);
+  border:1px solid rgba(200,160,60,0.22); border-radius:11px;
+  padding:5px 5px 4px; text-align:center; position:relative;
+}
+.tool-icon { font-size:17px; display:block; line-height:1; }
+.tool-name-c { font-size:8px; color:rgba(200,160,60,0.75); margin-top:1px; font-family:sans-serif; }
+.badge-c { position:absolute; top:5px; right:7px; background:#c0392b; color:#fff; font-size:9px; font-weight:700; border-radius:5px; padding:1px 4px; font-family:sans-serif; }
+
+/* 萌宠顶栏元素 */
+.btn-back-p {
+  width:36px; height:36px; border-radius:50%;
+  background:rgba(255,255,255,0.85); border:2px solid rgba(255,120,170,0.5);
+  display:flex; align-items:center; justify-content:center;
+  color:#ff4d94; font-size:15px; flex-shrink:0;
+  box-shadow:0 2px 8px rgba(255,100,160,0.2);
+}
+.chip-p {
+  background:rgba(255,255,255,0.82); border:1.5px solid rgba(255,120,170,0.35);
+  border-radius:8px; padding:2px 6px; text-align:center; min-width:46px;
+  box-shadow:0 2px 8px rgba(255,100,160,0.12);
+}
+.chip-p-label { font-size:8px; color:rgba(200,60,120,0.6); letter-spacing:1px; font-family:sans-serif; }
+.chip-p-val { font-size:13px; font-weight:700; color:#e0006a; line-height:1.2; }
+.tool-p {
+  flex:1; max-width:96px; background:rgba(255,255,255,0.82);
+  border:1.5px solid rgba(255,120,170,0.3); border-radius:11px;
+  padding:5px 5px 4px; text-align:center; position:relative;
+  box-shadow:0 2px 10px rgba(255,100,160,0.12);
+}
+.tool-name-p { font-size:8px; color:rgba(200,60,120,0.7); margin-top:1px; font-family:sans-serif; }
+.badge-p { position:absolute; top:5px; right:7px; background:#ff4d94; color:#fff; font-size:9px; font-weight:700; border-radius:5px; padding:1px 4px; font-family:sans-serif; }
+
+/* ========== 经典棋盘 ========== */
+.board-c {
+  padding:12px; background:rgba(0,0,0,0.22); border-radius:10px;
+  border:1px solid rgba(200,160,60,0.12);
+  box-shadow:0 6px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.tile-grid { display:grid; grid-template-columns:repeat(8,34px); grid-template-rows:repeat(5,54px); gap:2px; }
+/* 萌宠棋盘垂直居中 - 用flex列布局，棋盘+底部装饰条整体居中 */
+.game-pet .board-area { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0; gap:10px; }
+.pet-deco-bar { display:flex; gap:8px; align-items:center; justify-content:center; opacity:0.55; }
+
+/* 经典牌体 */
+.mj { width:34px; height:54px; position:relative; }
+.mj-body {
+  position:absolute; inset:0; border-radius:5px;
+  background:linear-gradient(160deg,#fefaf0 0%,#f8f0d8 45%,#ede0b8 100%);
+  border:1.5px solid #b89040;
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,0.95),
+    inset 0 -1px 2px rgba(0,0,0,0.07),
+    3px 0 0 #a07828, 0 3px 0 #906820, 3px 3px 0 #805818,
+    0 5px 10px rgba(0,0,0,0.45);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;
+}
+.mj-body::before {
+  content:''; position:absolute; inset:3px; border-radius:3px;
+  border:0.5px solid rgba(160,110,30,0.25); pointer-events:none;
+}
+.mj.free .mj-body {
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,0.95), inset 0 -1px 2px rgba(0,0,0,0.07),
+    3px 0 0 #a07828, 0 3px 0 #906820, 3px 3px 0 #805818,
+    0 0 0 2px rgba(240,192,64,0.85), 0 5px 14px rgba(240,192,64,0.25);
+}
+.mj.selected .mj-body {
+  background:linear-gradient(160deg,#fffbe8 0%,#fff3c0 45%,#ffe870 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,0.98),
+    3px 0 0 #a07828, 0 3px 0 #906820, 3px 3px 0 #805818,
+    0 0 0 2.5px #f0c040, 0 0 18px rgba(240,192,64,0.75), 0 6px 18px rgba(0,0,0,0.4);
+  transform:translateY(-5px) scale(1.06); z-index:99;
+}
+.mj.blocked .mj-body {
+  background:linear-gradient(160deg,#d4ccb4 0%,#c4bc9c 45%,#b4ac8c 100%);
+  border-color:#907840;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.4),
+    3px 0 0 #706030, 0 3px 0 #605020, 3px 3px 0 #504010,
+    0 3px 6px rgba(0,0,0,0.3);
+  filter:brightness(0.8);
+}
+.mj.hint .mj-body { animation:hintGlow 0.65s ease-in-out infinite alternate; }
+@keyframes hintGlow {
+  from { box-shadow:inset 0 1px 3px rgba(255,255,255,0.95),3px 0 0 #a07828,0 3px 0 #906820,3px 3px 0 #805818,0 0 0 2px #4fc3f7,0 0 8px rgba(79,195,247,0.4); }
+  to   { box-shadow:inset 0 1px 3px rgba(255,255,255,0.95),3px 0 0 #a07828,0 3px 0 #906820,3px 3px 0 #805818,0 0 0 3px #4fc3f7,0 0 22px rgba(79,195,247,0.85); }
+}
+.mj-content { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; }
+.wan-num { font-size:16px; font-weight:900; font-family:'Noto Serif SC',serif; line-height:1; color:#c0392b; margin-bottom:1px; }
+.wan-label { font-size:8px; font-weight:700; font-family:'Noto Serif SC',serif; color:#c0392b; line-height:1; }
+.zi-char { font-size:20px; font-weight:900; font-family:'Noto Serif SC',serif; line-height:1; }
+.zi-zhong{color:#c0392b;} .zi-fa{color:#1a7a3a;} .zi-bai{color:#555;} .zi-feng{color:#6a3a9a;font-size:20px;}
+
+/* ========== 萌宠棋盘 ========== */
+.board-p {
+  padding:12px; background:rgba(255,255,255,0.5); border-radius:18px;
+  border:2px solid rgba(255,150,200,0.25);
+  box-shadow:0 8px 32px rgba(255,100,160,0.12), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+/* 萌宠牌体 */
+.pmj { width:34px; height:54px; position:relative; }
+.pmj-body {
+  position:absolute; inset:0; border-radius:8px;
+  background:linear-gradient(160deg,#fff8fc 0%,#ffeef8 50%,#ffe4f4 100%);
+  border:1.5px solid #ffaad4;
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,0.95),
+    3px 0 0 #e880b8, 0 3px 0 #d860a8, 3px 3px 0 #c84098,
+    0 5px 10px rgba(255,100,160,0.2);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;
+}
+.pmj-body::before {
+  content:''; position:absolute; inset:3px; border-radius:5px;
+  border:0.5px solid rgba(255,120,180,0.2); pointer-events:none;
+}
+.pmj.free .pmj-body {
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,0.95),
+    3px 0 0 #e880b8, 0 3px 0 #d860a8, 3px 3px 0 #c84098,
+    0 0 0 2px rgba(255,77,148,0.8), 0 5px 14px rgba(255,77,148,0.2);
+}
+.pmj.selected .pmj-body {
+  background:linear-gradient(160deg,#fff0f8 0%,#ffd8ee 50%,#ffbfe4 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,0.98),
+    3px 0 0 #e880b8, 0 3px 0 #d860a8, 3px 3px 0 #c84098,
+    0 0 0 2.5px #ff4d94, 0 0 18px rgba(255,77,148,0.7), 0 6px 18px rgba(255,77,148,0.25);
+  transform:translateY(-5px) scale(1.06); z-index:99;
+}
+.pmj.blocked { opacity: 0.68; }
+.pmj.blocked .pmj-body {
+  background:linear-gradient(160deg,#fdf5fb 0%,#f5eaf8 50%,#ecdff2 100%);
+  border-color:#e0c8e8;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.8),
+    3px 0 0 #d0b0dc, 0 3px 0 #c0a0cc, 3px 3px 0 #b090bc,
+    0 3px 8px rgba(180,100,200,0.1);
+}
+.pmj.hint .pmj-body { animation:petHintGlow 0.65s ease-in-out infinite alternate; }
+@keyframes petHintGlow {
+  from { box-shadow:inset 0 1px 3px rgba(255,255,255,0.95),3px 0 0 #e880b8,0 3px 0 #d860a8,3px 3px 0 #c84098,0 0 0 2px #4fc3f7,0 0 8px rgba(79,195,247,0.4); }
+  to   { box-shadow:inset 0 1px 3px rgba(255,255,255,0.95),3px 0 0 #e880b8,0 3px 0 #d860a8,3px 3px 0 #c84098,0 0 0 3px #4fc3f7,0 0 22px rgba(79,195,247,0.85); }
+}
+.pmj-content { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; gap:1px; padding:2px; }
+
+/* 萌宠万子：数字+万字居中大显示，emoji缩到右上角装饰 */
+.pmj-content.p-wan-1,.pmj-content.p-wan-2,.pmj-content.p-wan-3,
+.pmj-content.p-wan-4,.pmj-content.p-wan-5,.pmj-content.p-wan-6,
+.pmj-content.p-wan-7,.pmj-content.p-wan-8,.pmj-content.p-wan-9 {
+  padding:0; gap:0;
+}
+.pmj-wan-wrap {
+  position:relative; width:100%; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  flex:1;
+}
+.p-wan-dog {
+  position:absolute; top:2px; right:3px;
+  font-size:9px; line-height:1; opacity:0.9;
+}
+.p-wan-num {
+  font-size:18px; font-weight:900; line-height:1;
+  font-family:'Noto Serif SC',serif;
+  margin-bottom:0px;
+}
+.p-wan-label {
+  font-size:9px; font-weight:700; font-family:'Noto Serif SC',serif; line-height:1.2;
+}
+/* 万子颜色 */
+.p-wan-1 .p-wan-num, .p-wan-1 .p-wan-label { color:#d03000; }
+.p-wan-2 .p-wan-num, .p-wan-2 .p-wan-label { color:#b02800; }
+.p-wan-3 .p-wan-num, .p-wan-3 .p-wan-label { color:#902000; }
+.p-wan-4 .p-wan-num, .p-wan-4 .p-wan-label { color:#d03000; }
+.p-wan-5 .p-wan-num, .p-wan-5 .p-wan-label { color:#b02800; }
+.p-wan-6 .p-wan-num, .p-wan-6 .p-wan-label { color:#902000; }
+.p-wan-7 .p-wan-num, .p-wan-7 .p-wan-label { color:#d03000; }
+.p-wan-8 .p-wan-num, .p-wan-8 .p-wan-label { color:#b02800; }
+.p-wan-9 .p-wan-num, .p-wan-9 .p-wan-label { color:#902000; }
+
+/* 字牌：萌宠版 */
+.p-zi { font-size:14px; font-weight:900; font-family:'Noto Serif SC',serif; line-height:1; }
+.p-zi-label { font-size:7px; font-family:sans-serif; margin-top:1px; }
+
+/* ========== 经典结果页 ========== */
+.result-page {
+  width:100%; height:693px;
+  background:radial-gradient(ellipse 80% 55% at 50% 18%,rgba(120,80,20,0.55) 0%,transparent 60%),#0a0608;
+  position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.result-deco-top { position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,transparent,#c8a030,#f0d060,#c8a030,transparent); }
+.result-glow { position:absolute; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle,rgba(200,150,40,0.2) 0%,transparent 70%); top:8%; left:50%; transform:translateX(-50%); pointer-events:none; }
+.result-body { position:relative; z-index:10; width:100%; padding:0 26px; text-align:center; }
+.result-emblem { margin-bottom:10px; position:relative; display:inline-block; }
+.result-emblem-icon { font-size:54px; display:block; filter:drop-shadow(0 4px 16px rgba(200,150,40,0.65)); animation:float 3s ease-in-out infinite; }
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.result-emblem::before{content:'';position:absolute;width:96px;height:96px;border-radius:50%;border:1px solid rgba(200,160,40,0.35);top:50%;left:50%;transform:translate(-50%,-50%);animation:ring 2s ease-in-out infinite;}
+.result-emblem::after{content:'';position:absolute;width:128px;height:128px;border-radius:50%;border:1px solid rgba(200,160,40,0.15);top:50%;left:50%;transform:translate(-50%,-50%);animation:ring 2s ease-in-out infinite 0.3s;}
+@keyframes ring{0%,100%{opacity:0.5;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06);}}
+.result-title{font-family:'Ma Shan Zheng','Noto Serif SC',serif;font-size:40px;font-weight:400;letter-spacing:6px;background:linear-gradient(180deg,#fff8dc 0%,#f0d060 40%,#c8a030 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 12px rgba(200,150,40,0.5));margin-bottom:4px;line-height:1.1;}
+.result-sub{font-size:12px;color:rgba(200,160,60,0.55);letter-spacing:3px;margin-bottom:18px;font-family:sans-serif;}
+.result-stats{display:flex;gap:8px;margin-bottom:14px;}
+.stat-box{flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(200,160,40,0.2);border-radius:14px;padding:11px 6px;position:relative;overflow:hidden;}
+.stat-box::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(200,160,40,0.5),transparent);}
+.stat-label{font-size:10px;color:rgba(200,160,60,0.5);letter-spacing:2px;margin-bottom:5px;font-family:sans-serif;}
+.stat-val{font-size:20px;font-weight:700;color:#f0d060;font-family:'Noto Serif SC',serif;line-height:1;}
+.result-rank{font-size:12px;color:rgba(220,200,160,0.65);line-height:1.8;margin-bottom:10px;font-family:sans-serif;}
+.result-rank span{font-size:22px;font-weight:900;color:#f0d060;font-family:'Noto Serif SC',serif;}
+.result-stars{display:flex;justify-content:center;gap:8px;margin-bottom:14px;}
+.star{font-size:24px;filter:drop-shadow(0 2px 6px rgba(240,192,64,0.65));}
+.result-progress{margin-bottom:18px;}
+.prog-track{height:6px;background:rgba(255,255,255,0.08);border-radius:20px;overflow:hidden;margin-bottom:5px;}
+.prog-fill{height:100%;width:55%;border-radius:20px;background:linear-gradient(90deg,#c8a030,#f0d060,#fff8a0);box-shadow:0 0 8px rgba(240,192,64,0.5);}
+.prog-labels{display:flex;justify-content:space-between;font-size:10px;color:rgba(200,160,60,0.4);font-family:sans-serif;letter-spacing:1px;}
+.result-btns{display:flex;gap:10px;}
+.rbtn{flex:1;padding:12px 8px;border-radius:14px;border:none;cursor:pointer;font-size:14px;font-weight:700;letter-spacing:2px;font-family:'Noto Serif SC',serif;position:relative;overflow:hidden;}
+.rbtn::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);}
+.rbtn-home{background:rgba(255,255,255,0.06);border:1px solid rgba(200,160,40,0.3);color:rgba(200,160,60,0.9);}
+.rbtn-next{background:linear-gradient(135deg,#2e7d32,#43a047,#66bb6a);color:#fff;box-shadow:0 6px 20px rgba(46,125,50,0.5),inset 0 1px 0 rgba(255,255,255,0.2);}
+.result-deco-bottom{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#c8a030,#f0d060,#c8a030,transparent);}
+
+/* ========== 萌宠结果页 ========== */
+.pet-result-page {
+  width:100%; height:693px;
+  background: linear-gradient(160deg, #ffe0f0 0%, #ffd6eb 25%, #f0d8ff 60%, #d8eeff 100%);
+  position:relative; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+/* 彩色纸屑背景 */
+.pr-confetti {
+  position:absolute; inset:0; pointer-events:none;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(255,100,160,0.18) 0%, transparent 18%),
+    radial-gradient(circle at 90% 10%, rgba(180,100,255,0.15) 0%, transparent 15%),
+    radial-gradient(circle at 50% 5%,  rgba(255,200,80,0.12) 0%, transparent 20%),
+    radial-gradient(circle at 20% 85%, rgba(100,180,255,0.15) 0%, transparent 18%),
+    radial-gradient(circle at 80% 80%, rgba(255,150,100,0.12) 0%, transparent 15%),
+    radial-gradient(circle at 50% 95%, rgba(255,100,160,0.1) 0%, transparent 20%);
+}
+/* 顶部彩虹条 */
+.pet-result-page::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:4px;
+  background: linear-gradient(90deg, #ff6eb4, #ff9f6b, #ffe066, #6bffb8, #6bb5ff, #c46bff, #ff6eb4);
+}
+.pr-body {
+  position:relative; z-index:10; width:100%; padding:0 20px; text-align:center;
+}
+/* 主图标 */
+.pr-emblem {
+  position:relative; display:inline-block; margin-bottom:8px;
+}
+.pr-icon {
+  font-size:56px; display:block; line-height:1;
+  filter:drop-shadow(0 4px 16px rgba(255,100,160,0.5));
+  animation:petFloat 2.5s ease-in-out infinite;
+}
+@keyframes petFloat{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-8px) rotate(3deg);}}
+.pr-emblem-ring1 {
+  position:absolute; width:80px; height:80px; border-radius:50%;
+  border:2px solid rgba(255,100,160,0.35); top:50%; left:50%;
+  transform:translate(-50%,-50%); animation:petRing 2s ease-in-out infinite;
+}
+.pr-emblem-ring2 {
+  position:absolute; width:108px; height:108px; border-radius:50%;
+  border:1.5px solid rgba(180,100,255,0.2); top:50%; left:50%;
+  transform:translate(-50%,-50%); animation:petRing 2s ease-in-out infinite 0.4s;
+}
+@keyframes petRing{0%,100%{opacity:0.4;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08);}}
+/* 标题 */
+.pr-title {
+  font-family:'Ma Shan Zheng','Noto Serif SC',serif;
+  font-size:38px; font-weight:400; letter-spacing:6px; line-height:1.1;
+  background:linear-gradient(135deg, #ff4d94 0%, #c040e0 50%, #7060ff 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(255,77,148,0.3));
+  margin-bottom:3px;
+}
+.pr-sub {
+  font-size:12px; color:rgba(180,60,120,0.65); letter-spacing:2px;
+  margin-bottom:14px; font-family:sans-serif;
+}
+/* 数据卡片 */
+.pr-stats {
+  display:flex; gap:8px; margin-bottom:12px;
+}
+.pr-stat {
+  flex:1; background:rgba(255,255,255,0.72);
+  border:1.5px solid rgba(255,120,180,0.25); border-radius:14px;
+  padding:8px 4px; text-align:center;
+  box-shadow:0 4px 14px rgba(255,100,160,0.1), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.pr-stat-mid {
+  background:linear-gradient(160deg,#fff0f8,#ffe0f4);
+  border-color:rgba(255,77,148,0.4);
+  box-shadow:0 4px 18px rgba(255,77,148,0.2), inset 0 1px 0 rgba(255,255,255,0.9);
+  transform:scale(1.04);
+}
+.pr-stat-icon { font-size:16px; line-height:1; margin-bottom:3px; }
+.pr-stat-val {
+  font-size:18px; font-weight:900; line-height:1; margin-bottom:2px;
+  font-family:'Noto Serif SC',serif;
+  background:linear-gradient(135deg,#ff4d94,#c040e0);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.pr-stat-label { font-size:9px; color:rgba(180,60,120,0.55); font-family:sans-serif; letter-spacing:1px; }
+/* 排名框 */
+.pr-rank-box {
+  background:rgba(255,255,255,0.65); border:1.5px solid rgba(255,120,180,0.2);
+  border-radius:16px; padding:10px 14px; margin-bottom:10px;
+  box-shadow:0 4px 16px rgba(255,100,160,0.1);
+}
+.pr-rank-paw { font-size:20px; margin-bottom:4px; }
+.pr-rank-text {
+  font-size:12px; color:rgba(160,40,100,0.75); font-family:sans-serif; line-height:1.6;
+}
+.pr-rank-text span {
+  font-size:20px; font-weight:900; font-family:'Noto Serif SC',serif;
+  background:linear-gradient(135deg,#ff4d94,#c040e0);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.pr-rank-sub { font-size:11px; color:rgba(160,40,100,0.55); font-family:sans-serif; }
+/* 星星 */
+.pr-stars { display:flex; justify-content:center; gap:6px; margin-bottom:10px; }
+.pr-star { font-size:26px; filter:drop-shadow(0 2px 6px rgba(255,200,0,0.6)); }
+.pr-star-1 { animation:starPop 0.4s 0.1s both; }
+.pr-star-2 { animation:starPop 0.4s 0.25s both; }
+.pr-star-3 { animation:starPop 0.4s 0.4s both; }
+@keyframes starPop{0%{transform:scale(0) rotate(-20deg);}70%{transform:scale(1.2) rotate(5deg);}100%{transform:scale(1) rotate(0);}}
+/* 进度条 */
+.pr-progress { margin-bottom:14px; }
+.pr-prog-track {
+  height:8px; background:rgba(255,150,200,0.2); border-radius:20px;
+  overflow:hidden; margin-bottom:4px;
+  border:1px solid rgba(255,120,180,0.15);
+}
+.pr-prog-fill {
+  height:100%; width:55%; border-radius:20px;
+  background:linear-gradient(90deg,#ff6eb4,#ff9f6b,#ffe066);
+  box-shadow:0 0 8px rgba(255,110,180,0.5);
+}
+.pr-prog-labels {
+  display:flex; justify-content:space-between;
+  font-size:10px; color:rgba(180,60,120,0.45); font-family:sans-serif;
+}
+/* 按钮 */
+.pr-btns { display:flex; gap:10px; }
+.pr-btn {
+  flex:1; padding:12px 8px; border-radius:16px; border:none; cursor:pointer;
+  font-size:13px; font-weight:700; letter-spacing:1px; font-family:'Noto Serif SC',serif;
+  position:relative; overflow:hidden;
+}
+.pr-btn::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);
+}
+.pr-btn-home {
+  background:rgba(255,255,255,0.75); border:1.5px solid rgba(255,120,180,0.3);
+  color:rgba(200,60,120,0.9);
+  box-shadow:0 2px 10px rgba(255,100,160,0.1);
+}
+.pr-btn-next {
+  background:linear-gradient(135deg,#ff4d94,#e040c0,#c040e0);
+  color:#fff;
+  box-shadow:0 6px 20px rgba(255,77,148,0.45), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+</style>
+</head>
+<body>
+
+<!-- ========== 经典游戏页 ========== -->
+<div>
+<div class="phone-frame"><div class="phone-screen"><div class="game-classic">
+  <div class="status-bar">
+    <span style="color:#fff;font-size:15px;font-weight:600;font-family:sans-serif;">16:26</span>
+    <span style="color:#fff;font-size:12px;font-family:sans-serif;opacity:0.8;">▐▐▐  ▲  🔋</span>
+  </div>
+  <div class="game-header">
+    <div class="btn-back-c">←</div>
+    <div style="flex:1;display:flex;gap:5px;justify-content:center;">
+      <div class="chip-c"><div class="chip-c-label">关卡</div><div class="chip-c-val">第5关</div></div>
+      <div class="chip-c"><div class="chip-c-label">时间</div><div class="chip-c-val">01:23</div></div>
+      <div class="chip-c"><div class="chip-c-label">分数</div><div class="chip-c-val">1280</div></div>
+      <div class="chip-c"><div class="chip-c-label">剩余</div><div class="chip-c-val">8对</div></div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="tool-c"><span class="tool-icon">💡</span><span class="tool-name-c">提示</span><span class="badge-c">3</span></div>
+    <div class="tool-c"><span class="tool-icon">↩️</span><span class="tool-name-c">撤销</span><span class="badge-c">2</span></div>
+    <div class="tool-c"><span class="tool-icon">🔀</span><span class="tool-name-c">洗牌</span><span class="badge-c">2</span></div>
+  </div>
+  <div class="board-area"><div class="board-c"><div class="tile-grid">
+    <!-- 行1 blocked -->
+    <div class="mj blocked"><div class="mj-body"><div class="mj-content"><span class="wan-num">一</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj blocked"><div class="mj-body"><div class="mj-content"><svg width="32" height="36" viewBox="0 0 32 36"><circle cx="16" cy="10" r="7" fill="none" stroke="#1a5fa0" stroke-width="2.5"/><circle cx="16" cy="10" r="3.5" fill="#1a5fa0"/><circle cx="16" cy="26" r="7" fill="none" stroke="#1a5fa0" stroke-width="2.5"/><circle cx="16" cy="26" r="3.5" fill="#1a5fa0"/></svg></div></div></div>
+    <div class="mj blocked"><div class="mj-body"><div class="mj-content"><svg width="30" height="40" viewBox="0 0 30 40"><rect x="4" y="3" width="6" height="34" rx="3" fill="#1a7a3a"/><rect x="12" y="3" width="6" height="34" rx="3" fill="#c0392b"/><rect x="20" y="3" width="6" height="34" rx="3" fill="#1a7a3a"/><rect x="4" y="18" width="6" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="12" y="18" width="6" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="20" y="18" width="6" height="2" rx="1" fill="rgba(255,255,255,0.4)"/></svg></div></div></div>
+    <div class="mj blocked"><div class="mj-body"><div class="mj-content"><span class="wan-num">四</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj blocked"><div class="mj-body"><div class="mj-content"><svg width="34" height="38" viewBox="0 0 34 38"><circle cx="10" cy="10" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="10" r="2.8" fill="#1a5fa0"/><circle cx="24" cy="10" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="10" r="2.8" fill="#1a5fa0"/><circle cx="17" cy="19" r="6" fill="none" stroke="#c0392b" stroke-width="2.5"/><circle cx="17" cy="19" r="2.8" fill="#c0392b"/><circle cx="10" cy="28" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="28" r="2.8" fill="#1a5fa0"/><circle cx="24" cy="28" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="28" r="2.8" fill="#1a5fa0"/></svg></div></div></div>
+    <div class="mj blocked"><div class="mj-body"><div class="mj-content"><svg width="34" height="40" viewBox="0 0 34 40"><rect x="2" y="3" width="5" height="34" rx="2.5" fill="#1a7a3a"/><rect x="9" y="3" width="5" height="34" rx="2.5" fill="#c0392b"/><rect x="16" y="3" width="5" height="34" rx="2.5" fill="#1a7a3a"/><rect x="23" y="3" width="5" height="34" rx="2.5" fill="#1a7a3a"/><rect x="2" y="18" width="5" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="9" y="18" width="5" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="16" y="18" width="5" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="23" y="18" width="5" height="2" rx="1" fill="rgba(255,255,255,0.4)"/></svg></div></div></div>
+    <div class="mj blocked"><div class="mj-body"><div class="mj-content"><span class="wan-num">七</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj blocked"><div class="mj-body"><div class="mj-content"><span class="zi-char zi-feng">東</span></div></div></div>
+    <!-- 行2 -->
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><span class="wan-num">二</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="34" height="38" viewBox="0 0 34 38"><circle cx="10" cy="10" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="10" r="2.8" fill="#1a5fa0"/><circle cx="24" cy="10" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="10" r="2.8" fill="#1a5fa0"/><circle cx="17" cy="24" r="6" fill="none" stroke="#c0392b" stroke-width="2.5"/><circle cx="17" cy="24" r="2.8" fill="#c0392b"/></svg></div></div></div>
+    <div class="mj blocked"><div class="mj-body"><div class="mj-content"><svg width="18" height="40" viewBox="0 0 18 40"><rect x="4" y="3" width="10" height="34" rx="5" fill="#c0392b"/><rect x="4" y="18" width="10" height="2" rx="1" fill="rgba(255,255,255,0.4)"/></svg></div></div></div>
+    <div class="mj blocked"><div class="mj-body"><div class="mj-content"><span class="wan-num">八</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj blocked"><div class="mj-body"><div class="mj-content"><svg width="34" height="38" viewBox="0 0 34 38"><circle cx="10" cy="10" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="10" r="2.8" fill="#1a5fa0"/><circle cx="24" cy="10" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="10" r="2.8" fill="#1a5fa0"/><circle cx="10" cy="28" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="28" r="2.8" fill="#1a5fa0"/><circle cx="24" cy="28" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="28" r="2.8" fill="#1a5fa0"/></svg></div></div></div>
+    <div class="mj blocked"><div class="mj-body"><div class="mj-content"><span class="wan-num">九</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="34" height="40" viewBox="0 0 34 40"><rect x="2" y="3" width="5" height="34" rx="2.5" fill="#1a7a3a"/><rect x="9" y="3" width="5" height="34" rx="2.5" fill="#c0392b"/><rect x="16" y="3" width="5" height="34" rx="2.5" fill="#1a7a3a"/><rect x="23" y="3" width="5" height="34" rx="2.5" fill="#1a7a3a"/><rect x="2" y="18" width="5" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="9" y="18" width="5" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="16" y="18" width="5" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="23" y="18" width="5" height="2" rx="1" fill="rgba(255,255,255,0.4)"/></svg></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><span class="zi-char zi-feng">南</span></div></div></div>
+    <!-- 行3 -->
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><span class="wan-num">五</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="34" height="40" viewBox="0 0 34 40"><circle cx="10" cy="7" r="5.5" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="7" r="2.5" fill="#1a5fa0"/><circle cx="24" cy="7" r="5.5" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="7" r="2.5" fill="#1a5fa0"/><circle cx="10" cy="20" r="5.5" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="20" r="2.5" fill="#1a5fa0"/><circle cx="24" cy="20" r="5.5" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="20" r="2.5" fill="#1a5fa0"/><circle cx="17" cy="13" r="5.5" fill="none" stroke="#c0392b" stroke-width="2.2"/><circle cx="17" cy="13" r="2.5" fill="#c0392b"/><circle cx="10" cy="33" r="5.5" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="33" r="2.5" fill="#1a5fa0"/><circle cx="24" cy="33" r="5.5" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="33" r="2.5" fill="#1a5fa0"/></svg></div></div></div>
+    <div class="mj selected"><div class="mj-body"><div class="mj-content"><span class="wan-num">二</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="30" height="40" viewBox="0 0 30 40"><rect x="4" y="3" width="6" height="34" rx="3" fill="#1a7a3a"/><rect x="12" y="3" width="6" height="34" rx="3" fill="#c0392b"/><rect x="20" y="3" width="6" height="34" rx="3" fill="#1a7a3a"/><rect x="4" y="18" width="6" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="12" y="18" width="6" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="20" y="18" width="6" height="2" rx="1" fill="rgba(255,255,255,0.4)"/></svg></div></div></div>
+    <div class="mj hint"><div class="mj-body"><div class="mj-content"><span class="wan-num">六</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj hint"><div class="mj-body"><div class="mj-content"><span class="wan-num">六</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="34" height="40" viewBox="0 0 34 40"><circle cx="10" cy="7" r="5.5" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="7" r="2.5" fill="#1a5fa0"/><circle cx="24" cy="7" r="5.5" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="7" r="2.5" fill="#1a5fa0"/><circle cx="10" cy="20" r="5.5" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="20" r="2.5" fill="#1a5fa0"/><circle cx="24" cy="20" r="5.5" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="20" r="2.5" fill="#1a5fa0"/><circle cx="17" cy="13" r="5.5" fill="none" stroke="#c0392b" stroke-width="2.2"/><circle cx="17" cy="13" r="2.5" fill="#c0392b"/><circle cx="17" cy="27" r="5.5" fill="none" stroke="#c0392b" stroke-width="2.2"/><circle cx="17" cy="27" r="2.5" fill="#c0392b"/><circle cx="10" cy="33" r="5.5" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="33" r="2.5" fill="#1a5fa0"/><circle cx="24" cy="33" r="5.5" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="33" r="2.5" fill="#1a5fa0"/></svg></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><span class="zi-char zi-zhong">中</span></div></div></div>
+    <!-- 行4 -->
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="30" height="40" viewBox="0 0 30 40"><rect x="2" y="3" width="5.5" height="34" rx="2.5" fill="#1a7a3a"/><rect x="9" y="3" width="5.5" height="34" rx="2.5" fill="#c0392b"/><rect x="16" y="3" width="5.5" height="34" rx="2.5" fill="#1a7a3a"/><rect x="23" y="3" width="5.5" height="34" rx="2.5" fill="#1a7a3a"/><rect x="2" y="18" width="5.5" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="9" y="18" width="5.5" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="16" y="18" width="5.5" height="2" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="23" y="18" width="5.5" height="2" rx="1" fill="rgba(255,255,255,0.4)"/></svg></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><span class="wan-num">一</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="34" height="38" viewBox="0 0 34 38"><circle cx="17" cy="19" r="11" fill="none" stroke="#c0392b" stroke-width="3"/><circle cx="17" cy="19" r="5" fill="#c0392b"/></svg></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><span class="wan-num">二</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="34" height="40" viewBox="0 0 34 40"><rect x="2" y="3" width="4.5" height="34" rx="2" fill="#1a7a3a"/><rect x="8" y="3" width="4.5" height="34" rx="2" fill="#c0392b"/><rect x="14" y="3" width="4.5" height="34" rx="2" fill="#1a7a3a"/><rect x="20" y="3" width="4.5" height="34" rx="2" fill="#1a7a3a"/><rect x="26" y="3" width="4.5" height="34" rx="2" fill="#c0392b"/></svg></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><span class="zi-char zi-feng">西</span></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="34" height="38" viewBox="0 0 34 38"><circle cx="17" cy="19" r="11" fill="none" stroke="#c0392b" stroke-width="3"/><circle cx="17" cy="19" r="5" fill="#c0392b"/></svg></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><span class="zi-char zi-fa">發</span></div></div></div>
+    <!-- 行5 -->
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><span class="wan-num">八</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="34" height="40" viewBox="0 0 34 40"><rect x="1" y="3" width="4" height="34" rx="2" fill="#1a7a3a"/><rect x="7" y="3" width="4" height="34" rx="2" fill="#c0392b"/><rect x="13" y="3" width="4" height="34" rx="2" fill="#1a7a3a"/><rect x="19" y="3" width="4" height="34" rx="2" fill="#1a7a3a"/><rect x="25" y="3" width="4" height="34" rx="2" fill="#c0392b"/></svg></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="34" height="38" viewBox="0 0 34 38"><circle cx="10" cy="10" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="10" r="2.8" fill="#1a5fa0"/><circle cx="24" cy="10" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="10" r="2.8" fill="#1a5fa0"/><circle cx="17" cy="19" r="6" fill="none" stroke="#c0392b" stroke-width="2.5"/><circle cx="17" cy="19" r="2.8" fill="#c0392b"/><circle cx="10" cy="28" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="28" r="2.8" fill="#1a5fa0"/><circle cx="24" cy="28" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="28" r="2.8" fill="#1a5fa0"/></svg></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><span class="wan-num">三</span><span class="wan-label">万</span></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="34" height="40" viewBox="0 0 34 40"><rect x="1" y="3" width="4" height="34" rx="2" fill="#1a7a3a"/><rect x="7" y="3" width="4" height="34" rx="2" fill="#c0392b"/><rect x="13" y="3" width="4" height="34" rx="2" fill="#1a7a3a"/><rect x="19" y="3" width="4" height="34" rx="2" fill="#1a7a3a"/><rect x="25" y="3" width="4" height="34" rx="2" fill="#c0392b"/></svg></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><span class="zi-char zi-feng">北</span></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><svg width="34" height="38" viewBox="0 0 34 38"><circle cx="10" cy="10" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="10" cy="10" r="2.8" fill="#1a5fa0"/><circle cx="24" cy="10" r="6" fill="none" stroke="#1a5fa0" stroke-width="2"/><circle cx="24" cy="10" r="2.8" fill="#1a5fa0"/><circle cx="17" cy="24" r="6" fill="none" stroke="#c0392b" stroke-width="2.5"/><circle cx="17" cy="24" r="2.8" fill="#c0392b"/></svg></div></div></div>
+    <div class="mj free"><div class="mj-body"><div class="mj-content"><span class="zi-char zi-bai">白</span></div></div></div>
+  </div></div></div>
+</div></div></div>
+<div class="phone-label">游戏页 · 经典风格</div>
+</div>
+
+<!-- ========== 萌宠游戏页 ========== -->
+<!-- SVG模板：爪印单元（用于饼子） -->
+<!-- 爪印形状：大椭圆=掌心，4个小椭圆=趾垫 -->
+<svg style="display:none"><defs>
+  <g id="paw-sm"><!-- 小爪印 14x12 -->
+    <ellipse cx="7" cy="8" rx="4.5" ry="3.5" fill="currentColor"/>
+    <ellipse cx="3" cy="4.5" rx="2" ry="1.6" fill="currentColor"/>
+    <ellipse cx="11" cy="4.5" rx="2" ry="1.6" fill="currentColor"/>
+    <ellipse cx="1.2" cy="7.5" rx="1.6" ry="2" fill="currentColor"/>
+    <ellipse cx="12.8" cy="7.5" rx="1.6" ry="2" fill="currentColor"/>
+  </g>
+  <g id="paw-lg"><!-- 大爪印 20x17 -->
+    <ellipse cx="10" cy="11" rx="7" ry="5.5" fill="currentColor"/>
+    <ellipse cx="4" cy="6" rx="3" ry="2.4" fill="currentColor"/>
+    <ellipse cx="16" cy="6" rx="3" ry="2.4" fill="currentColor"/>
+    <ellipse cx="1.5" cy="10.5" rx="2.4" ry="3" fill="currentColor"/>
+    <ellipse cx="18.5" cy="10.5" rx="2.4" ry="3" fill="currentColor"/>
+  </g>
+  <!-- 骨头单元 宽8 高40 -->
+  <g id="bone">
+    <rect x="1.5" y="8" width="5" height="24" rx="2.5" fill="currentColor"/>
+    <circle cx="4" cy="7" r="4" fill="currentColor"/>
+    <circle cx="4" cy="33" r="4" fill="currentColor"/>
+  </g>
+</defs></svg>
+<div>
+<div class="phone-frame"><div class="phone-screen"><div class="game-pet">
+  <div class="status-bar">
+    <span style="color:#c0006a;font-size:15px;font-weight:600;font-family:sans-serif;">16:26</span>
+    <span style="color:#c0006a;font-size:12px;font-family:sans-serif;opacity:0.7;">▐▐▐  ▲  🔋</span>
+  </div>
+  <div class="game-header">
+    <div class="btn-back-p">←</div>
+    <div style="flex:1;display:flex;gap:5px;justify-content:center;">
+      <div class="chip-p"><div class="chip-p-label">关卡</div><div class="chip-p-val">第3关</div></div>
+      <div class="chip-p"><div class="chip-p-label">时间</div><div class="chip-p-val">00:45</div></div>
+      <div class="chip-p"><div class="chip-p-label">分数</div><div class="chip-p-val">640</div></div>
+      <div class="chip-p"><div class="chip-p-label">剩余</div><div class="chip-p-val">10对</div></div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="tool-p"><span class="tool-icon">💡</span><span class="tool-name-p">提示</span><span class="badge-p">3</span></div>
+    <div class="tool-p"><span class="tool-icon">↩️</span><span class="tool-name-p">撤销</span><span class="badge-p">3</span></div>
+    <div class="tool-p"><span class="tool-icon">🔀</span><span class="tool-name-p">洗牌</span><span class="badge-p">2</span></div>
+  </div>
+  <div class="board-area"><div class="board-p"><div class="tile-grid">
+
+    <!-- 说明：萌宠版牌面规则
+         万子 = 狗头emoji + 数字汉字 + "万"（橙红色，一眼认出是万）
+         饼子 = 爪印🐾排列（替代圆圈，数量=几饼）
+         条子 = 彩色骨头竖排（替代竹条，数量=几条）
+         字牌 = 保留汉字但加萌系配色
+    -->
+
+    <!-- 行1 blocked -->
+    <!-- 1万 blocked -->
+    <div class="pmj blocked"><div class="pmj-body"><div class="pmj-content p-wan-1">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🐶</span><span class="p-wan-num">一</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <!-- 2饼 blocked：2个爪印 -->
+    <div class="pmj blocked"><div class="pmj-body"><div class="pmj-content" style="gap:3px;">
+      <svg width="30" height="36" viewBox="0 0 30 36">
+        <!-- 爪印1 -->
+        <ellipse cx="15" cy="8" rx="5" ry="4" fill="#ff80b0" opacity="0.9"/>
+        <ellipse cx="9" cy="5" rx="2.5" ry="2" fill="#ff80b0" opacity="0.9"/>
+        <ellipse cx="21" cy="5" rx="2.5" ry="2" fill="#ff80b0" opacity="0.9"/>
+        <ellipse cx="6" cy="9" rx="2" ry="2.5" fill="#ff80b0" opacity="0.9"/>
+        <ellipse cx="24" cy="9" rx="2" ry="2.5" fill="#ff80b0" opacity="0.9"/>
+        <!-- 爪印2 -->
+        <ellipse cx="15" cy="26" rx="5" ry="4" fill="#ff80b0" opacity="0.9"/>
+        <ellipse cx="9" cy="23" rx="2.5" ry="2" fill="#ff80b0" opacity="0.9"/>
+        <ellipse cx="21" cy="23" rx="2.5" ry="2" fill="#ff80b0" opacity="0.9"/>
+        <ellipse cx="6" cy="27" rx="2" ry="2.5" fill="#ff80b0" opacity="0.9"/>
+        <ellipse cx="24" cy="27" rx="2" ry="2.5" fill="#ff80b0" opacity="0.9"/>
+      </svg>
+    </div></div></div>
+    <!-- 3条 blocked：3根骨头 -->
+    <div class="pmj blocked"><div class="pmj-body"><div class="pmj-content">
+      <svg width="32" height="44" viewBox="0 0 32 44">
+        <!-- 骨头1 -->
+        <rect x="3" y="8" width="6" height="28" rx="3" fill="#ff9eb5"/>
+        <circle cx="6" cy="7" r="4" fill="#ff9eb5"/><circle cx="6" cy="37" r="4" fill="#ff9eb5"/>
+        <!-- 骨头2 -->
+        <rect x="13" y="8" width="6" height="28" rx="3" fill="#ffb347"/>
+        <circle cx="16" cy="7" r="4" fill="#ffb347"/><circle cx="16" cy="37" r="4" fill="#ffb347"/>
+        <!-- 骨头3 -->
+        <rect x="23" y="8" width="6" height="28" rx="3" fill="#ff9eb5"/>
+        <circle cx="26" cy="7" r="4" fill="#ff9eb5"/><circle cx="26" cy="37" r="4" fill="#ff9eb5"/>
+      </svg>
+    </div></div></div>
+    <!-- 4万 blocked -->
+    <div class="pmj blocked"><div class="pmj-body"><div class="pmj-content p-wan-4">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🐱</span><span class="p-wan-num">四</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <!-- 5饼 blocked：5个爪印 -->
+    <div class="pmj blocked"><div class="pmj-body"><div class="pmj-content" style="flex-wrap:wrap;padding:3px;gap:1px;align-content:center;">
+      <svg width="36" height="40" viewBox="0 0 36 40">
+        <ellipse cx="9" cy="9" rx="4" ry="3.2" fill="#c080ff" opacity="0.85"/><ellipse cx="5" cy="6" rx="2" ry="1.6" fill="#c080ff" opacity="0.85"/><ellipse cx="13" cy="6" rx="2" ry="1.6" fill="#c080ff" opacity="0.85"/><ellipse cx="3" cy="9.5" rx="1.6" ry="2" fill="#c080ff" opacity="0.85"/><ellipse cx="15" cy="9.5" rx="1.6" ry="2" fill="#c080ff" opacity="0.85"/>
+        <ellipse cx="27" cy="9" rx="4" ry="3.2" fill="#c080ff" opacity="0.85"/><ellipse cx="23" cy="6" rx="2" ry="1.6" fill="#c080ff" opacity="0.85"/><ellipse cx="31" cy="6" rx="2" ry="1.6" fill="#c080ff" opacity="0.85"/><ellipse cx="21" cy="9.5" rx="1.6" ry="2" fill="#c080ff" opacity="0.85"/><ellipse cx="33" cy="9.5" rx="1.6" ry="2" fill="#c080ff" opacity="0.85"/>
+        <ellipse cx="18" cy="21" rx="4" ry="3.2" fill="#ff80b0" opacity="0.9"/><ellipse cx="14" cy="18" rx="2" ry="1.6" fill="#ff80b0" opacity="0.9"/><ellipse cx="22" cy="18" rx="2" ry="1.6" fill="#ff80b0" opacity="0.9"/><ellipse cx="12" cy="21.5" rx="1.6" ry="2" fill="#ff80b0" opacity="0.9"/><ellipse cx="24" cy="21.5" rx="1.6" ry="2" fill="#ff80b0" opacity="0.9"/>
+        <ellipse cx="9" cy="33" rx="4" ry="3.2" fill="#c080ff" opacity="0.85"/><ellipse cx="5" cy="30" rx="2" ry="1.6" fill="#c080ff" opacity="0.85"/><ellipse cx="13" cy="30" rx="2" ry="1.6" fill="#c080ff" opacity="0.85"/><ellipse cx="3" cy="33.5" rx="1.6" ry="2" fill="#c080ff" opacity="0.85"/><ellipse cx="15" cy="33.5" rx="1.6" ry="2" fill="#c080ff" opacity="0.85"/>
+        <ellipse cx="27" cy="33" rx="4" ry="3.2" fill="#c080ff" opacity="0.85"/><ellipse cx="23" cy="30" rx="2" ry="1.6" fill="#c080ff" opacity="0.85"/><ellipse cx="31" cy="30" rx="2" ry="1.6" fill="#c080ff" opacity="0.85"/><ellipse cx="21" cy="33.5" rx="1.6" ry="2" fill="#c080ff" opacity="0.85"/><ellipse cx="33" cy="33.5" rx="1.6" ry="2" fill="#c080ff" opacity="0.85"/>
+      </svg>
+    </div></div></div>
+    <!-- 6条 blocked -->
+    <div class="pmj blocked"><div class="pmj-body"><div class="pmj-content">
+      <svg width="36" height="44" viewBox="0 0 36 44">
+        <rect x="1" y="8" width="5" height="28" rx="2.5" fill="#ff9eb5"/><circle cx="3.5" cy="7" r="3.5" fill="#ff9eb5"/><circle cx="3.5" cy="37" r="3.5" fill="#ff9eb5"/>
+        <rect x="8" y="8" width="5" height="28" rx="2.5" fill="#ffb347"/><circle cx="10.5" cy="7" r="3.5" fill="#ffb347"/><circle cx="10.5" cy="37" r="3.5" fill="#ffb347"/>
+        <rect x="15" y="8" width="5" height="28" rx="2.5" fill="#ff9eb5"/><circle cx="17.5" cy="7" r="3.5" fill="#ff9eb5"/><circle cx="17.5" cy="37" r="3.5" fill="#ff9eb5"/>
+        <rect x="22" y="8" width="5" height="28" rx="2.5" fill="#a78bfa"/><circle cx="24.5" cy="7" r="3.5" fill="#a78bfa"/><circle cx="24.5" cy="37" r="3.5" fill="#a78bfa"/>
+        <rect x="29" y="8" width="5" height="28" rx="2.5" fill="#ffb347"/><circle cx="31.5" cy="7" r="3.5" fill="#ffb347"/><circle cx="31.5" cy="37" r="3.5" fill="#ffb347"/>
+        <rect x="1" y="8" width="5" height="28" rx="2.5" fill="#ff9eb5"/>
+      </svg>
+    </div></div></div>
+    <!-- 7万 blocked -->
+    <div class="pmj blocked"><div class="pmj-body"><div class="pmj-content p-wan-7">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🐰</span><span class="p-wan-num">七</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <!-- 东 blocked -->
+    <div class="pmj blocked"><div class="pmj-body"><div class="pmj-content">
+      <span style="font-size:18px;font-weight:900;color:#7050b0;font-family:'Noto Serif SC',serif;">東</span>
+    </div></div></div>
+
+    <!-- 行2 free -->
+    <!-- 2万 free -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content p-wan-2">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🐶</span><span class="p-wan-num">二</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <!-- 3饼 free -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <svg width="30" height="44" viewBox="0 0 30 44">
+        <ellipse cx="15" cy="8" rx="5" ry="4" fill="#ff60a0"/><ellipse cx="9" cy="5" rx="2.5" ry="2" fill="#ff60a0"/><ellipse cx="21" cy="5" rx="2.5" ry="2" fill="#ff60a0"/><ellipse cx="6" cy="9" rx="2" ry="2.5" fill="#ff60a0"/><ellipse cx="24" cy="9" rx="2" ry="2.5" fill="#ff60a0"/>
+        <ellipse cx="15" cy="22" rx="5" ry="4" fill="#c060e0"/><ellipse cx="9" cy="19" rx="2.5" ry="2" fill="#c060e0"/><ellipse cx="21" cy="19" rx="2.5" ry="2" fill="#c060e0"/><ellipse cx="6" cy="23" rx="2" ry="2.5" fill="#c060e0"/><ellipse cx="24" cy="23" rx="2" ry="2.5" fill="#c060e0"/>
+        <ellipse cx="15" cy="36" rx="5" ry="4" fill="#ff60a0"/><ellipse cx="9" cy="33" rx="2.5" ry="2" fill="#ff60a0"/><ellipse cx="21" cy="33" rx="2.5" ry="2" fill="#ff60a0"/><ellipse cx="6" cy="37" rx="2" ry="2.5" fill="#ff60a0"/><ellipse cx="24" cy="37" rx="2" ry="2.5" fill="#ff60a0"/>
+      </svg>
+    </div></div></div>
+    <!-- 1条 blocked -->
+    <div class="pmj blocked"><div class="pmj-body"><div class="pmj-content">
+      <svg width="16" height="44" viewBox="0 0 16 44">
+        <rect x="3" y="8" width="10" height="28" rx="5" fill="#ff9eb5"/>
+        <circle cx="8" cy="7" r="5" fill="#ff9eb5"/><circle cx="8" cy="37" r="5" fill="#ff9eb5"/>
+      </svg>
+    </div></div></div>
+    <!-- 8万 blocked -->
+    <div class="pmj blocked"><div class="pmj-body"><div class="pmj-content p-wan-8">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🐻</span><span class="p-wan-num">八</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <!-- 4饼 blocked -->
+    <div class="pmj blocked"><div class="pmj-body"><div class="pmj-content" style="flex-wrap:wrap;padding:3px;gap:2px;align-content:center;">
+      <svg width="32" height="36" viewBox="0 0 32 36">
+        <ellipse cx="9" cy="9" rx="4.5" ry="3.5" fill="#ff80b0" opacity="0.85"/><ellipse cx="5" cy="6" rx="2.2" ry="1.8" fill="#ff80b0" opacity="0.85"/><ellipse cx="13" cy="6" rx="2.2" ry="1.8" fill="#ff80b0" opacity="0.85"/><ellipse cx="3" cy="9.5" rx="1.8" ry="2.2" fill="#ff80b0" opacity="0.85"/><ellipse cx="15" cy="9.5" rx="1.8" ry="2.2" fill="#ff80b0" opacity="0.85"/>
+        <ellipse cx="23" cy="9" rx="4.5" ry="3.5" fill="#ff80b0" opacity="0.85"/><ellipse cx="19" cy="6" rx="2.2" ry="1.8" fill="#ff80b0" opacity="0.85"/><ellipse cx="27" cy="6" rx="2.2" ry="1.8" fill="#ff80b0" opacity="0.85"/><ellipse cx="17" cy="9.5" rx="1.8" ry="2.2" fill="#ff80b0" opacity="0.85"/><ellipse cx="29" cy="9.5" rx="1.8" ry="2.2" fill="#ff80b0" opacity="0.85"/>
+        <ellipse cx="9" cy="27" rx="4.5" ry="3.5" fill="#ff80b0" opacity="0.85"/><ellipse cx="5" cy="24" rx="2.2" ry="1.8" fill="#ff80b0" opacity="0.85"/><ellipse cx="13" cy="24" rx="2.2" ry="1.8" fill="#ff80b0" opacity="0.85"/><ellipse cx="3" cy="27.5" rx="1.8" ry="2.2" fill="#ff80b0" opacity="0.85"/><ellipse cx="15" cy="27.5" rx="1.8" ry="2.2" fill="#ff80b0" opacity="0.85"/>
+        <ellipse cx="23" cy="27" rx="4.5" ry="3.5" fill="#ff80b0" opacity="0.85"/><ellipse cx="19" cy="24" rx="2.2" ry="1.8" fill="#ff80b0" opacity="0.85"/><ellipse cx="27" cy="24" rx="2.2" ry="1.8" fill="#ff80b0" opacity="0.85"/><ellipse cx="17" cy="27.5" rx="1.8" ry="2.2" fill="#ff80b0" opacity="0.85"/><ellipse cx="29" cy="27.5" rx="1.8" ry="2.2" fill="#ff80b0" opacity="0.85"/>
+      </svg>
+    </div></div></div>
+    <!-- 9万 blocked -->
+    <div class="pmj blocked"><div class="pmj-body"><div class="pmj-content p-wan-9">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🦁</span><span class="p-wan-num">九</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <!-- 6条 free -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <svg width="36" height="44" viewBox="0 0 36 44">
+        <rect x="1" y="8" width="5" height="28" rx="2.5" fill="#ff9eb5"/><circle cx="3.5" cy="7" r="3.5" fill="#ff9eb5"/><circle cx="3.5" cy="37" r="3.5" fill="#ff9eb5"/>
+        <rect x="8" y="8" width="5" height="28" rx="2.5" fill="#ffb347"/><circle cx="10.5" cy="7" r="3.5" fill="#ffb347"/><circle cx="10.5" cy="37" r="3.5" fill="#ffb347"/>
+        <rect x="15" y="8" width="5" height="28" rx="2.5" fill="#ff9eb5"/><circle cx="17.5" cy="7" r="3.5" fill="#ff9eb5"/><circle cx="17.5" cy="37" r="3.5" fill="#ff9eb5"/>
+        <rect x="22" y="8" width="5" height="28" rx="2.5" fill="#a78bfa"/><circle cx="24.5" cy="7" r="3.5" fill="#a78bfa"/><circle cx="24.5" cy="37" r="3.5" fill="#a78bfa"/>
+        <rect x="29" y="8" width="5" height="28" rx="2.5" fill="#ffb347"/><circle cx="31.5" cy="7" r="3.5" fill="#ffb347"/><circle cx="31.5" cy="37" r="3.5" fill="#ffb347"/>
+        <rect x="1" y="8" width="5" height="28" rx="2.5" fill="#ff9eb5"/>
+      </svg>
+    </div></div></div>
+    <!-- 南 free -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <span style="font-size:18px;font-weight:900;color:#7050b0;font-family:'Noto Serif SC',serif;">南</span>
+    </div></div></div>
+
+    <!-- 行3 含selected/hint -->
+    <!-- 5万 free -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content p-wan-5">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🦊</span><span class="p-wan-num">五</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <!-- 7饼 free -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content" style="flex-wrap:wrap;padding:2px;gap:1px;align-content:center;">
+      <svg width="36" height="44" viewBox="0 0 36 44">
+        <ellipse cx="9" cy="7" rx="4" ry="3.2" fill="#ff80b0"/><ellipse cx="5" cy="4.5" rx="2" ry="1.6" fill="#ff80b0"/><ellipse cx="13" cy="4.5" rx="2" ry="1.6" fill="#ff80b0"/><ellipse cx="3" cy="7.5" rx="1.6" ry="2" fill="#ff80b0"/><ellipse cx="15" cy="7.5" rx="1.6" ry="2" fill="#ff80b0"/>
+        <ellipse cx="27" cy="7" rx="4" ry="3.2" fill="#ff80b0"/><ellipse cx="23" cy="4.5" rx="2" ry="1.6" fill="#ff80b0"/><ellipse cx="31" cy="4.5" rx="2" ry="1.6" fill="#ff80b0"/><ellipse cx="21" cy="7.5" rx="1.6" ry="2" fill="#ff80b0"/><ellipse cx="33" cy="7.5" rx="1.6" ry="2" fill="#ff80b0"/>
+        <ellipse cx="9" cy="19" rx="4" ry="3.2" fill="#c080ff"/><ellipse cx="5" cy="16.5" rx="2" ry="1.6" fill="#c080ff"/><ellipse cx="13" cy="16.5" rx="2" ry="1.6" fill="#c080ff"/><ellipse cx="3" cy="19.5" rx="1.6" ry="2" fill="#c080ff"/><ellipse cx="15" cy="19.5" rx="1.6" ry="2" fill="#c080ff"/>
+        <ellipse cx="27" cy="19" rx="4" ry="3.2" fill="#c080ff"/><ellipse cx="23" cy="16.5" rx="2" ry="1.6" fill="#c080ff"/><ellipse cx="31" cy="16.5" rx="2" ry="1.6" fill="#c080ff"/><ellipse cx="21" cy="19.5" rx="1.6" ry="2" fill="#c080ff"/><ellipse cx="33" cy="19.5" rx="1.6" ry="2" fill="#c080ff"/>
+        <ellipse cx="18" cy="31" rx="4" ry="3.2" fill="#ff60a0"/><ellipse cx="14" cy="28.5" rx="2" ry="1.6" fill="#ff60a0"/><ellipse cx="22" cy="28.5" rx="2" ry="1.6" fill="#ff60a0"/><ellipse cx="12" cy="31.5" rx="1.6" ry="2" fill="#ff60a0"/><ellipse cx="24" cy="31.5" rx="1.6" ry="2" fill="#ff60a0"/>
+        <ellipse cx="9" cy="41" rx="4" ry="3.2" fill="#ff80b0"/><ellipse cx="5" cy="38.5" rx="2" ry="1.6" fill="#ff80b0"/><ellipse cx="13" cy="38.5" rx="2" ry="1.6" fill="#ff80b0"/><ellipse cx="3" cy="41.5" rx="1.6" ry="2" fill="#ff80b0"/><ellipse cx="15" cy="41.5" rx="1.6" ry="2" fill="#ff80b0"/>
+        <ellipse cx="27" cy="41" rx="4" ry="3.2" fill="#ff80b0"/><ellipse cx="23" cy="38.5" rx="2" ry="1.6" fill="#ff80b0"/><ellipse cx="31" cy="38.5" rx="2" ry="1.6" fill="#ff80b0"/><ellipse cx="21" cy="41.5" rx="1.6" ry="2" fill="#ff80b0"/><ellipse cx="33" cy="41.5" rx="1.6" ry="2" fill="#ff80b0"/>
+      </svg>
+    </div></div></div>
+    <!-- 2万 selected -->
+    <div class="pmj selected"><div class="pmj-body"><div class="pmj-content p-wan-2">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🐶</span><span class="p-wan-num">二</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <!-- 3条 free -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <svg width="32" height="44" viewBox="0 0 32 44">
+        <rect x="3" y="8" width="6" height="28" rx="3" fill="#ff9eb5"/><circle cx="6" cy="7" r="4" fill="#ff9eb5"/><circle cx="6" cy="37" r="4" fill="#ff9eb5"/>
+        <rect x="13" y="8" width="6" height="28" rx="3" fill="#ffb347"/><circle cx="16" cy="7" r="4" fill="#ffb347"/><circle cx="16" cy="37" r="4" fill="#ffb347"/>
+        <rect x="23" y="8" width="6" height="28" rx="3" fill="#ff9eb5"/><circle cx="26" cy="7" r="4" fill="#ff9eb5"/><circle cx="26" cy="37" r="4" fill="#ff9eb5"/>
+      </svg>
+    </div></div></div>
+    <!-- 6万 hint -->
+    <div class="pmj hint"><div class="pmj-body"><div class="pmj-content p-wan-6">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🐨</span><span class="p-wan-num">六</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <!-- 6万 hint -->
+    <div class="pmj hint"><div class="pmj-body"><div class="pmj-content p-wan-6">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🐨</span><span class="p-wan-num">六</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <!-- 8饼 free -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content" style="flex-wrap:wrap;padding:2px;gap:1px;align-content:center;">
+      <svg width="36" height="44" viewBox="0 0 36 44">
+        <ellipse cx="9" cy="6" rx="3.8" ry="3" fill="#ff80b0"/><ellipse cx="5.5" cy="3.8" rx="1.9" ry="1.5" fill="#ff80b0"/><ellipse cx="12.5" cy="3.8" rx="1.9" ry="1.5" fill="#ff80b0"/><ellipse cx="3.5" cy="6.5" rx="1.5" ry="1.9" fill="#ff80b0"/><ellipse cx="14.5" cy="6.5" rx="1.5" ry="1.9" fill="#ff80b0"/>
+        <ellipse cx="27" cy="6" rx="3.8" ry="3" fill="#c080ff"/><ellipse cx="23.5" cy="3.8" rx="1.9" ry="1.5" fill="#c080ff"/><ellipse cx="30.5" cy="3.8" rx="1.9" ry="1.5" fill="#c080ff"/><ellipse cx="21.5" cy="6.5" rx="1.5" ry="1.9" fill="#c080ff"/><ellipse cx="32.5" cy="6.5" rx="1.5" ry="1.9" fill="#c080ff"/>
+        <ellipse cx="9" cy="17" rx="3.8" ry="3" fill="#ff80b0"/><ellipse cx="5.5" cy="14.8" rx="1.9" ry="1.5" fill="#ff80b0"/><ellipse cx="12.5" cy="14.8" rx="1.9" ry="1.5" fill="#ff80b0"/><ellipse cx="3.5" cy="17.5" rx="1.5" ry="1.9" fill="#ff80b0"/><ellipse cx="14.5" cy="17.5" rx="1.5" ry="1.9" fill="#ff80b0"/>
+        <ellipse cx="27" cy="17" rx="3.8" ry="3" fill="#c080ff"/><ellipse cx="23.5" cy="14.8" rx="1.9" ry="1.5" fill="#c080ff"/><ellipse cx="30.5" cy="14.8" rx="1.9" ry="1.5" fill="#c080ff"/><ellipse cx="21.5" cy="17.5" rx="1.5" ry="1.9" fill="#c080ff"/><ellipse cx="32.5" cy="17.5" rx="1.5" ry="1.9" fill="#c080ff"/>
+        <ellipse cx="9" cy="28" rx="3.8" ry="3" fill="#ffb347"/><ellipse cx="5.5" cy="25.8" rx="1.9" ry="1.5" fill="#ffb347"/><ellipse cx="12.5" cy="25.8" rx="1.9" ry="1.5" fill="#ffb347"/><ellipse cx="3.5" cy="28.5" rx="1.5" ry="1.9" fill="#ffb347"/><ellipse cx="14.5" cy="28.5" rx="1.5" ry="1.9" fill="#ffb347"/>
+        <ellipse cx="27" cy="28" rx="3.8" ry="3" fill="#ffb347"/><ellipse cx="23.5" cy="25.8" rx="1.9" ry="1.5" fill="#ffb347"/><ellipse cx="30.5" cy="25.8" rx="1.9" ry="1.5" fill="#ffb347"/><ellipse cx="21.5" cy="28.5" rx="1.5" ry="1.9" fill="#ffb347"/><ellipse cx="32.5" cy="28.5" rx="1.5" ry="1.9" fill="#ffb347"/>
+        <ellipse cx="9" cy="39" rx="3.8" ry="3" fill="#ff80b0"/><ellipse cx="5.5" cy="36.8" rx="1.9" ry="1.5" fill="#ff80b0"/><ellipse cx="12.5" cy="36.8" rx="1.9" ry="1.5" fill="#ff80b0"/><ellipse cx="3.5" cy="39.5" rx="1.5" ry="1.9" fill="#ff80b0"/><ellipse cx="14.5" cy="39.5" rx="1.5" ry="1.9" fill="#ff80b0"/>
+        <ellipse cx="27" cy="39" rx="3.8" ry="3" fill="#c080ff"/><ellipse cx="23.5" cy="36.8" rx="1.9" ry="1.5" fill="#c080ff"/><ellipse cx="30.5" cy="36.8" rx="1.9" ry="1.5" fill="#c080ff"/><ellipse cx="21.5" cy="39.5" rx="1.5" ry="1.9" fill="#c080ff"/><ellipse cx="32.5" cy="39.5" rx="1.5" ry="1.9" fill="#c080ff"/>
+      </svg>
+    </div></div></div>
+    <!-- 中 free -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <span style="font-size:22px;font-weight:900;color:#d0002a;font-family:'Noto Serif SC',serif;">中</span>
+    </div></div></div>
+
+    <!-- 行4 -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <svg width="30" height="44" viewBox="0 0 30 44">
+        <rect x="2" y="8" width="5.5" height="28" rx="2.5" fill="#ff9eb5"/><circle cx="4.75" cy="7" r="3.5" fill="#ff9eb5"/><circle cx="4.75" cy="37" r="3.5" fill="#ff9eb5"/>
+        <rect x="9.5" y="8" width="5.5" height="28" rx="2.5" fill="#ffb347"/><circle cx="12.25" cy="7" r="3.5" fill="#ffb347"/><circle cx="12.25" cy="37" r="3.5" fill="#ffb347"/>
+        <rect x="17" y="8" width="5.5" height="28" rx="2.5" fill="#ff9eb5"/><circle cx="19.75" cy="7" r="3.5" fill="#ff9eb5"/><circle cx="19.75" cy="37" r="3.5" fill="#ff9eb5"/>
+        <rect x="24.5" y="8" width="5.5" height="28" rx="2.5" fill="#a78bfa"/><circle cx="27.25" cy="7" r="3.5" fill="#a78bfa"/><circle cx="27.25" cy="37" r="3.5" fill="#a78bfa"/>
+      </svg>
+    </div></div></div>
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content p-wan-1">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🐶</span><span class="p-wan-num">一</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <!-- 1饼 free：大爪印 -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <svg width="34" height="38" viewBox="0 0 34 38">
+        <ellipse cx="17" cy="22" rx="10" ry="8" fill="#ff4d94"/>
+        <ellipse cx="9" cy="13" rx="4" ry="3.2" fill="#ff4d94"/>
+        <ellipse cx="25" cy="13" rx="4" ry="3.2" fill="#ff4d94"/>
+        <ellipse cx="5" cy="20" rx="3.2" ry="4" fill="#ff4d94"/>
+        <ellipse cx="29" cy="20" rx="3.2" ry="4" fill="#ff4d94"/>
+      </svg>
+    </div></div></div>
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content p-wan-2">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🐶</span><span class="p-wan-num">二</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <svg width="34" height="44" viewBox="0 0 34 44">
+        <rect x="2" y="8" width="4.5" height="28" rx="2.2" fill="#ff9eb5"/><circle cx="4.25" cy="7" r="3.2" fill="#ff9eb5"/><circle cx="4.25" cy="37" r="3.2" fill="#ff9eb5"/>
+        <rect x="8" y="8" width="4.5" height="28" rx="2.2" fill="#ffb347"/><circle cx="10.25" cy="7" r="3.2" fill="#ffb347"/><circle cx="10.25" cy="37" r="3.2" fill="#ffb347"/>
+        <rect x="14" y="8" width="4.5" height="28" rx="2.2" fill="#ff9eb5"/><circle cx="16.25" cy="7" r="3.2" fill="#ff9eb5"/><circle cx="16.25" cy="37" r="3.2" fill="#ff9eb5"/>
+        <rect x="20" y="8" width="4.5" height="28" rx="2.2" fill="#a78bfa"/><circle cx="22.25" cy="7" r="3.2" fill="#a78bfa"/><circle cx="22.25" cy="37" r="3.2" fill="#a78bfa"/>
+        <rect x="26" y="8" width="4.5" height="28" rx="2.2" fill="#ffb347"/><circle cx="28.25" cy="7" r="3.2" fill="#ffb347"/><circle cx="28.25" cy="37" r="3.2" fill="#ffb347"/>
+        <rect x="2" y="8" width="4.5" height="28" rx="2.2" fill="#ff9eb5"/>
+        <rect x="8" y="8" width="4.5" height="28" rx="2.2" fill="#ffb347"/>
+      </svg>
+    </div></div></div>
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <span style="font-size:18px;font-weight:900;color:#7050b0;font-family:'Noto Serif SC',serif;">西</span>
+    </div></div></div>
+    <!-- 1饼 free -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <svg width="34" height="38" viewBox="0 0 34 38">
+        <ellipse cx="17" cy="22" rx="10" ry="8" fill="#ff4d94"/>
+        <ellipse cx="9" cy="13" rx="4" ry="3.2" fill="#ff4d94"/>
+        <ellipse cx="25" cy="13" rx="4" ry="3.2" fill="#ff4d94"/>
+        <ellipse cx="5" cy="20" rx="3.2" ry="4" fill="#ff4d94"/>
+        <ellipse cx="29" cy="20" rx="3.2" ry="4" fill="#ff4d94"/>
+      </svg>
+    </div></div></div>
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <span style="font-size:22px;font-weight:900;color:#0a6a2a;font-family:'Noto Serif SC',serif;">發</span>
+    </div></div></div>
+
+    <!-- 行5 -->
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content p-wan-8">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🐻</span><span class="p-wan-num">八</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <svg width="34" height="44" viewBox="0 0 34 44">
+        <rect x="1" y="8" width="4" height="28" rx="2" fill="#ff9eb5"/><circle cx="3" cy="7" r="3" fill="#ff9eb5"/><circle cx="3" cy="37" r="3" fill="#ff9eb5"/>
+        <rect x="7" y="8" width="4" height="28" rx="2" fill="#ffb347"/><circle cx="9" cy="7" r="3" fill="#ffb347"/><circle cx="9" cy="37" r="3" fill="#ffb347"/>
+        <rect x="13" y="8" width="4" height="28" rx="2" fill="#ff9eb5"/><circle cx="15" cy="7" r="3" fill="#ff9eb5"/><circle cx="15" cy="37" r="3" fill="#ff9eb5"/>
+        <rect x="19" y="8" width="4" height="28" rx="2" fill="#a78bfa"/><circle cx="21" cy="7" r="3" fill="#a78bfa"/><circle cx="21" cy="37" r="3" fill="#a78bfa"/>
+        <rect x="25" y="8" width="4" height="28" rx="2" fill="#ffb347"/><circle cx="27" cy="7" r="3" fill="#ffb347"/><circle cx="27" cy="37" r="3" fill="#ffb347"/>
+        <rect x="1" y="8" width="4" height="28" rx="2" fill="#ff9eb5"/>
+        <rect x="7" y="8" width="4" height="28" rx="2" fill="#ffb347"/>
+        <rect x="13" y="8" width="4" height="28" rx="2" fill="#ff9eb5"/>
+        <rect x="19" y="8" width="4" height="28" rx="2" fill="#a78bfa"/>
+      </svg>
+    </div></div></div>
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content" style="flex-wrap:wrap;padding:3px;gap:2px;align-content:center;">
+      <svg width="34" height="38" viewBox="0 0 34 38">
+        <ellipse cx="9" cy="9" rx="4.5" ry="3.5" fill="#ff80b0"/><ellipse cx="5" cy="6" rx="2.2" ry="1.8" fill="#ff80b0"/><ellipse cx="13" cy="6" rx="2.2" ry="1.8" fill="#ff80b0"/><ellipse cx="3" cy="9.5" rx="1.8" ry="2.2" fill="#ff80b0"/><ellipse cx="15" cy="9.5" rx="1.8" ry="2.2" fill="#ff80b0"/>
+        <ellipse cx="25" cy="9" rx="4.5" ry="3.5" fill="#c080ff"/><ellipse cx="21" cy="6" rx="2.2" ry="1.8" fill="#c080ff"/><ellipse cx="29" cy="6" rx="2.2" ry="1.8" fill="#c080ff"/><ellipse cx="19" cy="9.5" rx="1.8" ry="2.2" fill="#c080ff"/><ellipse cx="31" cy="9.5" rx="1.8" ry="2.2" fill="#c080ff"/>
+        <ellipse cx="17" cy="20" rx="4.5" ry="3.5" fill="#ff60a0"/><ellipse cx="13" cy="17" rx="2.2" ry="1.8" fill="#ff60a0"/><ellipse cx="21" cy="17" rx="2.2" ry="1.8" fill="#ff60a0"/><ellipse cx="11" cy="20.5" rx="1.8" ry="2.2" fill="#ff60a0"/><ellipse cx="23" cy="20.5" rx="1.8" ry="2.2" fill="#ff60a0"/>
+        <ellipse cx="9" cy="31" rx="4.5" ry="3.5" fill="#ff80b0"/><ellipse cx="5" cy="28" rx="2.2" ry="1.8" fill="#ff80b0"/><ellipse cx="13" cy="28" rx="2.2" ry="1.8" fill="#ff80b0"/><ellipse cx="3" cy="31.5" rx="1.8" ry="2.2" fill="#ff80b0"/><ellipse cx="15" cy="31.5" rx="1.8" ry="2.2" fill="#ff80b0"/>
+        <ellipse cx="25" cy="31" rx="4.5" ry="3.5" fill="#c080ff"/><ellipse cx="21" cy="28" rx="2.2" ry="1.8" fill="#c080ff"/><ellipse cx="29" cy="28" rx="2.2" ry="1.8" fill="#c080ff"/><ellipse cx="19" cy="31.5" rx="1.8" ry="2.2" fill="#c080ff"/><ellipse cx="31" cy="31.5" rx="1.8" ry="2.2" fill="#c080ff"/>
+      </svg>
+    </div></div></div>
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content p-wan-3">
+      <div class="pmj-wan-wrap"><span class="p-wan-dog">🐰</span><span class="p-wan-num">三</span><span class="p-wan-label">万</span></div>
+    </div></div></div>
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <svg width="34" height="44" viewBox="0 0 34 44">
+        <rect x="1" y="8" width="4" height="28" rx="2" fill="#ff9eb5"/><circle cx="3" cy="7" r="3" fill="#ff9eb5"/><circle cx="3" cy="37" r="3" fill="#ff9eb5"/>
+        <rect x="7" y="8" width="4" height="28" rx="2" fill="#ffb347"/><circle cx="9" cy="7" r="3" fill="#ffb347"/><circle cx="9" cy="37" r="3" fill="#ffb347"/>
+        <rect x="13" y="8" width="4" height="28" rx="2" fill="#ff9eb5"/><circle cx="15" cy="7" r="3" fill="#ff9eb5"/><circle cx="15" cy="37" r="3" fill="#ff9eb5"/>
+        <rect x="19" y="8" width="4" height="28" rx="2" fill="#a78bfa"/><circle cx="21" cy="7" r="3" fill="#a78bfa"/><circle cx="21" cy="37" r="3" fill="#a78bfa"/>
+        <rect x="25" y="8" width="4" height="28" rx="2" fill="#ffb347"/><circle cx="27" cy="7" r="3" fill="#ffb347"/><circle cx="27" cy="37" r="3" fill="#ffb347"/>
+        <rect x="1" y="8" width="4" height="28" rx="2" fill="#ff9eb5"/>
+        <rect x="7" y="8" width="4" height="28" rx="2" fill="#ffb347"/>
+        <rect x="13" y="8" width="4" height="28" rx="2" fill="#ff9eb5"/>
+      </svg>
+    </div></div></div>
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <span style="font-size:18px;font-weight:900;color:#7050b0;font-family:'Noto Serif SC',serif;">北</span>
+    </div></div></div>
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content" style="flex-wrap:wrap;padding:4px;gap:2px;align-content:center;">
+      <svg width="30" height="44" viewBox="0 0 30 44">
+        <ellipse cx="15" cy="8" rx="5" ry="4" fill="#ff60a0"/><ellipse cx="9" cy="5" rx="2.5" ry="2" fill="#ff60a0"/><ellipse cx="21" cy="5" rx="2.5" ry="2" fill="#ff60a0"/><ellipse cx="6" cy="9" rx="2" ry="2.5" fill="#ff60a0"/><ellipse cx="24" cy="9" rx="2" ry="2.5" fill="#ff60a0"/>
+        <ellipse cx="15" cy="22" rx="5" ry="4" fill="#c060e0"/><ellipse cx="9" cy="19" rx="2.5" ry="2" fill="#c060e0"/><ellipse cx="21" cy="19" rx="2.5" ry="2" fill="#c060e0"/><ellipse cx="6" cy="23" rx="2" ry="2.5" fill="#c060e0"/><ellipse cx="24" cy="23" rx="2" ry="2.5" fill="#c060e0"/>
+        <ellipse cx="15" cy="36" rx="5" ry="4" fill="#ff60a0"/><ellipse cx="9" cy="33" rx="2.5" ry="2" fill="#ff60a0"/><ellipse cx="21" cy="33" rx="2.5" ry="2" fill="#ff60a0"/><ellipse cx="6" cy="37" rx="2" ry="2.5" fill="#ff60a0"/><ellipse cx="24" cy="37" rx="2" ry="2.5" fill="#ff60a0"/>
+      </svg>
+    </div></div></div>
+    <div class="pmj free"><div class="pmj-body"><div class="pmj-content">
+      <span style="font-size:20px;font-weight:900;color:#666;font-family:'Noto Serif SC',serif;">白</span>
+    </div></div></div>
+
+  </div></div></div>
+  <!-- 底部萌宠装饰条 -->
+  <div class="pet-deco-bar">
+    <span style="font-size:13px;">🐾</span>
+    <span style="font-size:10px;color:#e0006a;font-family:sans-serif;letter-spacing:3px;">✦ ✦ ✦</span>
+    <span style="font-size:13px;">🐾</span>
+  </div>
+</div></div></div>
+<div class="phone-label">游戏页 · 萌宠风格</div>
+</div>
+
+<!-- ========== 结果页 ========== -->
+<div>
+<div class="phone-frame"><div class="phone-screen"><div class="result-page">
+  <div class="result-deco-top"></div>
+  <div class="result-glow"></div>
+  <div class="result-body">
+    <div class="result-emblem"><span class="result-emblem-icon">🪷</span></div>
+    <div class="result-title">才华横溢</div>
+    <div class="result-sub">第 11 关 · 通关</div>
+    <div class="result-stats">
+      <div class="stat-box"><div class="stat-label">时间</div><div class="stat-val">03:29</div></div>
+      <div class="stat-box"><div class="stat-label">分数</div><div class="stat-val">18880</div></div>
+      <div class="stat-box"><div class="stat-label">连击</div><div class="stat-val">25</div></div>
+    </div>
+    <div class="result-rank">击败了 <span>95.27%</span> 的玩家！<br>你的表现堪称完美！</div>
+    <div class="result-stars"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+    <div class="result-progress">
+      <div class="prog-track"><div class="prog-fill"></div></div>
+      <div class="prog-labels"><span>第11关</span><span>达到第12关</span></div>
+    </div>
+    <div class="result-btns">
+      <button class="rbtn rbtn-home">主页</button>
+      <button class="rbtn rbtn-next">关卡 12 →</button>
+    </div>
+  </div>
+  <div class="result-deco-bottom"></div>
+</div></div></div>
+<div class="phone-label">结果页 · 经典风格</div>
+</div>
+
+<!-- ========== 萌宠结果页 ========== -->
+<div>
+<div class="phone-frame"><div class="phone-screen"><div class="pet-result-page">
+  <div class="pr-confetti"></div>
+  <div class="pr-body">
+    <div class="pr-emblem">
+      <span class="pr-emblem-ring1"></span>
+      <span class="pr-emblem-ring2"></span>
+      <span class="pr-icon">🐾</span>
+    </div>
+    <div class="pr-title">才华横溢</div>
+    <div class="pr-sub">第 3 关 · 通关！</div>
+    <div class="pr-stats">
+      <div class="pr-stat">
+        <div class="pr-stat-icon">⏱️</div>
+        <div class="pr-stat-val">03:29</div>
+        <div class="pr-stat-label">时间</div>
+      </div>
+      <div class="pr-stat pr-stat-mid">
+        <div class="pr-stat-icon">⭐</div>
+        <div class="pr-stat-val">18880</div>
+        <div class="pr-stat-label">分数</div>
+      </div>
+      <div class="pr-stat">
+        <div class="pr-stat-icon">🔥</div>
+        <div class="pr-stat-val">25</div>
+        <div class="pr-stat-label">连击</div>
+      </div>
+    </div>
+    <div class="pr-rank-box">
+      <div class="pr-rank-paw">🐾</div>
+      <div class="pr-rank-text">击败了 <span>95.27%</span> 的玩家！</div>
+      <div class="pr-rank-sub">你的表现堆称完美！</div>
+    </div>
+    <div class="pr-stars">
+      <span class="pr-star pr-star-1">⭐</span>
+      <span class="pr-star pr-star-2">⭐</span>
+      <span class="pr-star pr-star-3">⭐</span>
+    </div>
+    <div class="pr-progress">
+      <div class="pr-prog-track"><div class="pr-prog-fill"></div></div>
+      <div class="pr-prog-labels"><span>第3关</span><span>第4关</span></div>
+    </div>
+    <div class="pr-btns">
+      <button class="pr-btn pr-btn-home">🏠 主页</button>
+      <button class="pr-btn pr-btn-next">关卡 4 →</button>
+    </div>
+  </div>
+</div></div></div>
+<div class="phone-label">结果页 · 萌宠风格</div>
+</div>
+
+</body>
+</html>
